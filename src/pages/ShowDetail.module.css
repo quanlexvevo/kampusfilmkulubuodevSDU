@@ -1,0 +1,102 @@
+.backLink {
+  display: inline-block;
+  margin-bottom: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-light-secondary);
+  transition: color var(--transition-speed);
+}
+.backLink:hover {
+  color: var(--text-light-primary);
+}
+
+.detailLayout {
+  display: grid;
+  grid-template-columns: 1fr; /* Mobil: Tek kolon */
+  gap: 30px;
+  background-color: var(--bg-dark-secondary);
+  padding: 30px;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Tablet ve üzeri */
+@media (min-width: 768px) {
+  .detailLayout {
+    /* 300px poster + 1fr içerik */
+    grid-template-columns: 300px 1fr;
+  }
+}
+
+.poster img {
+  width: 100%;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.info h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.info p {
+  font-size: 1.1rem;
+  color: var(--text-light-secondary);
+  margin-bottom: 8px;
+}
+.info p strong {
+  color: var(--text-light-primary);
+  margin-right: 5px;
+}
+
+.divider {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.summary {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-light-primary);
+}
+
+.episodesTitle {
+  margin-top: 25px;
+  font-size: 1.5rem;
+}
+
+.episodesList {
+  margin-top: 15px;
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  background-color: var(--bg-dark-primary); /* İçerikten hafif farklı arkaplan */
+}
+
+.episodeItem {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.episodeItem:last-child {
+  border-bottom: none;
+}
+
+.episodeName {
+  font-weight: 600;
+}
+.episodeName strong {
+  color: var(--color-primary);
+  margin-right: 5px;
+}
+
+.episodeRating {
+  color: #f39c12;
+  font-weight: 600;
+  font-size: 0.9rem;
+}

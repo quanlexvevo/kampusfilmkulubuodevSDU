@@ -1,0 +1,8 @@
+.searchForm {
+  display: flex;
+  gap: 10px;
+}
+
+.searchInput {
+  flex: 1; /* Input alanının tüm boşluğu kaplamasını sağlar */
+}

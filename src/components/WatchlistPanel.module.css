@@ -1,0 +1,64 @@
+.panel {
+  background-color: var(--bg-dark-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 25px;
+  position: sticky; /* Sayfa kaydırılsa bile panelin sabit kalması */
+  top: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.panelTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.emptyMessage {
+  color: var(--text-light-secondary);
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.list {
+  list-style: none;
+  margin: 15px 0;
+  max-height: 400px;
+  overflow-y: auto; /* Liste uzarsa kaydırma çubuğu çıkar */
+}
+
+.listItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.listItem:last-child {
+  border-bottom: none;
+}
+
+.listItem a {
+  font-weight: 600;
+  color: var(--text-light-primary);
+}
+.listItem a:hover {
+  color: var(--color-primary);
+}
+
+.removeButton {
+  background-color: transparent;
+  color: var(--text-light-muted);
+  padding: 5px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: color var(--transition-speed), transform var(--transition-speed);
+}
+
+.removeButton:hover {
+  color: var(--color-danger);
+  transform: scale(1.1);
+}

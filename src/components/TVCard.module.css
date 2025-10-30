@@ -1,0 +1,83 @@
+.card {
+  background-color: var(--bg-dark-secondary);
+  border-radius: var(--border-radius-md);
+  overflow: hidden; /* Resmin köşelerini yuvarlatmak için */
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-md);
+  /* Gölgelenme ve yükselme efektleri için yumuşak geçiş */
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.card:hover {
+  transform: translateY(-5px); /* Kartı 5px yukarı kaldır */
+  box-shadow: var(--shadow-lg); /* Gölgeyi belirginleştir */
+}
+
+.cardImageWrapper {
+  width: 100%;
+  height: 450px; /* Kart resimleri için sabit ve büyük bir yükseklik */
+  overflow: hidden;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Resmin bozulmadan doldurmasını sağlar */
+  transition: transform 0.3s ease-in-out;
+}
+
+.card:hover .cardImage {
+  transform: scale(1.05); /* Resme hover'da hafif zoom efekti */
+}
+
+.cardContent {
+  padding: 20px; /* İçeriğe bolca nefes alma alanı (padding) */
+  flex: 1; /* Bu, butonların hep en altta kalmasını sağlar */
+  display: flex;
+  flex-direction: column;
+}
+
+.cardTitle {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text-light-primary);
+  /* Uzun başlıklar taşarsa ... ile kısaltılır */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardInfo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--text-light-secondary);
+  margin-bottom: 5px;
+}
+
+.cardRating {
+  font-weight: 600;
+  color: #f39c12; /* Puan için dikkat çekici bir renk */
+}
+
+.cardSummary {
+  flex: 1; /* Bu, butonları dibe iter */
+  color: var(--text-light-secondary);
+  font-size: 0.95rem;
+  margin: 15px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Özeti 4 satırla sınırla */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.buttonGroup {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Butonları 2'li grid'e ayır */
+  gap: 10px;
+  margin-top: auto; /* İçerik az olsa bile butonları en altta tutar */
+}

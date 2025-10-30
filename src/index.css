@@ -1,13 +1,154 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Google'dan modern bir font import ediyoruz */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* --- YENİ AÇIK TEMA DEĞİŞKENLERİ --- */
+:root {
+  
+  --color-primary: #007bff;
+  --color-primary-hover: #0056b3;
+  --color-success: #28a745;
+  --color-success-hover: #1e7e34;
+  --color-danger: #dc3545;
+  --color-danger-hover: #b02a37;
+  
+  
+  --bg-light-primary: #fdfdfd;   /* Ana Arkaplan (Çok açık krem/beyaz) */
+  --bg-light-secondary: #ffffff;  /* Kartlar, paneller (Saf Beyaz) */
+  --bg-light-tertiary: #f1f3f5;  /* Hover durumları, hafif gri ton */
+
+
+  --text-dark-primary: #212529;   /* Ana Yazılar (Koyu Gri) */
+  --text-dark-secondary: #495057; /* İkincil yazılar (Orta Gri) */
+  --text-dark-muted: #868e96;     /* En soluk yazılar (Açık Gri) */
+
+  
+  --border-color: #dee2e6;
+  
+ 
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.075);
+  --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.1); /* Daha yaygın gölge */
+  --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.15); /* Daha güçlü vurgu */
+  
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --transition-speed: 0.2s ease-in-out;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  /* Arkaplanı ve yazıları yeni temadan al */
+  background-color: var(--bg-light-primary);
+  color: var(--text-dark-primary);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* --- Global Sınıflar (Tüm projede kullanmak için) --- */
+
+/* TEMEL BUTON STİLİ (Aynı, tasarımı güçlü) */
+.btn {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary { background-color: var(--color-primary); }
+.btn-primary:hover { background-color: var(--color-primary-hover); }
+
+.btn-success { background-color: var(--color-success); }
+.btn-success:hover { background-color: var(--color-success-hover); }
+
+.btn-danger { background-color: var(--color-danger); }
+.btn-danger:hover { background-color: var(--color-danger-hover); }
+
+.btn:disabled {
+  background-color: var(--bg-light-tertiary);
+  color: var(--text-dark-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* TEMEL GİRİŞ (INPUT/SELECT) STİLİ */
+.input-base {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--border-color); /* Çerçeve artık görünür */
+  background-color: var(--bg-light-secondary); /* Arkaplan beyaz */
+  color: var(--text-dark-primary);
+  font-size: 1rem;
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+.input-base:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* YÜKLENİYOR, HATA, BOŞ DURUM */
+.spinner {
+  /* Spinner'ın dönen kısmını koyu renk yaptık */
+  border: 4px solid rgba(0, 0, 0, 0.1); 
+  border-top: 4px solid var(--color-primary);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 40px auto;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-message {
+  padding: 20px;
+  background-color: rgba(220, 53, 69, 0.05); /* Arkaplanı daha açık */
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+  border-radius: var(--border-radius-md);
+  text-align: center;
+}
+.error-message .btn {
+  margin-top: 15px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--text-dark-secondary);
+  background-color: var(--bg-light-secondary);
+  border-radius: var(--border-radius-md);
+  border: 1px dashed var(--border-color); /* Boş olduğunu belirtmek için kesikli çerçeve */
 }

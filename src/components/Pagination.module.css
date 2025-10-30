@@ -1,0 +1,27 @@
+.paginationNav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 30px 0 10px;
+}
+
+.pageInfo {
+  color: var(--text-light-secondary);
+  margin: 0 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Sayfalama butonları ana butonlardan biraz daha küçük */
+.navButton {
+  padding: 8px 12px;
+  font-weight: 600;
+  background-color: var(--bg-dark-tertiary);
+  color: var(--text-light-primary);
+}
+
+.navButton:not(:disabled):hover {
+  background-color: var(--color-primary);
+  color: white;
+}

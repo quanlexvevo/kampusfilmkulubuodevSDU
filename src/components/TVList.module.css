@@ -1,0 +1,6 @@
+.listGrid {
+  display: grid;
+  /* 300px'lik kartlar için modern bir grid yapısı */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px; /* Kartlar arası boşluk */
+}

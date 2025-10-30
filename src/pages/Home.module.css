@@ -1,0 +1,22 @@
+.homeLayout {
+  display: grid;
+  /* Mobil (varsayılan): Tek kolon
+    Tablet ve üzeri (1024px+): İki kolon (içerik + yan panel)
+  */
+  grid-template-columns: 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  gap: 25px; /* Bileşenler arası boşluk */
+}
+
+/* Geniş ekranlar için Grid tanımı */
+@media (min-width: 1024px) {
+  .homeLayout {
+    grid-template-columns: 1fr 350px; /* 350px sabit yan panel */
+  }
+}
